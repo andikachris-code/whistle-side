@@ -1,7 +1,7 @@
 import { CompetitionCoverageItem, InstagramHighlight } from '../types/football';
 import { MEDIA_IMAGES } from './media';
 
-export const WHISTLE_SIDE_INSTAGRAM_URL = 'https://www.instagram.com/whistleside.football/';
+export const WHISTLE_SIDE_INSTAGRAM_URL = 'https://www.instagram.com/whistleside.id/';
 export const WHISTLE_SIDE_TIKTOK_URL = 'https://www.tiktok.com/@whistleside.football';
 
 export const INSTAGRAM_HIGHLIGHTS: InstagramHighlight[] = [
