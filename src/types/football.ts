@@ -89,6 +89,7 @@ export interface Article {
     role: string;
   };
   image: string;
+  heroImage?: string;
   imageCaption: string;
   photoCredit: PhotoCredit;
   sources: ArticleSource[];
