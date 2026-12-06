@@ -20,9 +20,13 @@ interface HomePageProps {
 }
 
 export function HomePage({ onNavigate }: HomePageProps) {
-  const leadStory = ARTICLES[0];
-  const secondaryStories = ARTICLES.slice(1, 5);
-  const latestGrid = ARTICLES.slice(1, 7);
+  const leadStory =
+    ARTICLES.find(
+      (a) => a.id === 'kebangkitan-florian-wirtz-secret-weapon-liverpool'
+    ) || ARTICLES[0];
+  const nonLeadArticles = ARTICLES.filter((a) => a.id !== leadStory.id);
+  const secondaryStories = nonLeadArticles.slice(0, 4);
+  const latestGrid = nonLeadArticles.slice(0, 6);
   const previewMatches = SAMPLE_MATCHES.slice(0, 4);
   const spotlightPlayers = PLAYERS.slice(0, 3);
 
@@ -36,20 +40,20 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
           {/* Berita Utama Hero */}
           <div className="lg:col-span-8">
-            <article className="group relative flex h-full min-h-[380px] sm:min-h-[460px] flex-col justify-end overflow-hidden rounded-xl bg-[#111111]">
+            <article className="group relative flex h-full min-h-[400px] sm:min-h-[450px] flex-col justify-end overflow-hidden rounded-xl bg-black">
               <img
-                src={leadStory.image}
+                src={leadStory.heroImage || leadStory.image}
                 alt={leadStory.title}
                 referrerPolicy="no-referrer"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                className="absolute inset-0 h-full w-full object-contain object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.02]"
               />
               <div
-                className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/15"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent sm:bg-gradient-to-r sm:from-black/75 sm:via-black/20 sm:to-transparent"
                 aria-hidden="true"
               />
 
-              <div className="relative z-10 p-6 sm:p-8 lg:p-10 max-w-2xl">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-200">
+              <div className="relative z-10 p-6 sm:p-8 lg:px-9 lg:pb-9 lg:pt-24 sm:max-w-[60%] lg:max-w-[59%]">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-300">
                   <span className="font-bold uppercase tracking-wider text-[#E53935]">
                     {leadStory.category}
                   </span>
@@ -59,15 +63,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <span>{leadStory.readTime}</span>
                 </div>
 
-                <h1 className="mt-3 text-2xl sm:text-3xl lg:text-[2.45rem] font-extrabold leading-[1.15] tracking-tight text-white">
+                <h1 className="mt-2.5 text-xl sm:text-2xl lg:text-[1.68rem] xl:text-[1.82rem] font-extrabold leading-[1.2] tracking-tight text-white [text-wrap:balance] line-clamp-3">
                   {leadStory.title}
                 </h1>
 
-                <p className="mt-3 text-sm sm:text-base leading-relaxed text-zinc-200 line-clamp-2">
+                <p className="mt-3 max-w-md text-xs sm:text-sm leading-relaxed text-zinc-300 line-clamp-2">
                   {leadStory.excerpt}
                 </p>
 
-                <div className="mt-6">
+                <div className="mt-5">
                   <button
                     type="button"
                     onClick={() =>
