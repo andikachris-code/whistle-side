@@ -413,6 +413,12 @@ export function ArticleDetailPage({
           className={`mx-auto mt-8 max-w-3xl space-y-5 text-[#1F2937] ${bodySizeClass}`}
         >
           {article.content.map((block, index) => {
+            if (block.trim() === '---') {
+              return (
+                <hr key={index} className="my-6 border-zinc-200" />
+              );
+            }
+
             if (block.startsWith('## ')) {
               const headingText = block.slice(3).trim();
               return (
@@ -430,6 +436,16 @@ export function ArticleDetailPage({
               if (closingIdx !== -1) {
                 const question = block.slice(2, closingIdx).trim();
                 const answer = block.slice(closingIdx + 2).trim();
+                if (!answer) {
+                  return (
+                    <p
+                      key={index}
+                      className="pt-1 font-bold leading-relaxed text-[#111111]"
+                    >
+                      {question}
+                    </p>
+                  );
+                }
                 return (
                   <div
                     key={index}
@@ -438,11 +454,9 @@ export function ArticleDetailPage({
                     <h3 className="text-sm sm:text-base font-bold text-[#111111]">
                       {question}
                     </h3>
-                    {answer && (
-                      <p className="mt-1.5 text-sm sm:text-[15px] leading-relaxed text-zinc-700">
-                        {answer}
-                      </p>
-                    )}
+                    <p className="mt-1.5 text-sm sm:text-[15px] leading-relaxed text-zinc-700">
+                      {answer}
+                    </p>
                   </div>
                 );
               }
