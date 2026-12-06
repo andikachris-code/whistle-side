@@ -26,8 +26,8 @@ export function ArticleCard({
           <EditorialImage
             src={article.image}
             alt={article.title}
-            aspectClassName="aspect-[4/3] w-24 sm:w-28 shrink-0 rounded-lg"
-            imgClassName="object-[50%_20%] transition-transform duration-300 ease-out group-hover:scale-105"
+            aspectClassName="aspect-[16/9] w-28 sm:w-32 shrink-0 rounded-lg"
+            imgClassName="object-center transition-transform duration-300 ease-out group-hover:scale-105"
           />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-500">
@@ -57,7 +57,7 @@ export function ArticleCard({
         <EditorialImage
           src={article.image}
           alt={article.title}
-          aspectClassName="aspect-[4/3] w-full"
+          aspectClassName="aspect-[16/9] w-full"
           imgClassName="object-[50%_20%] transition-transform duration-300 ease-out group-hover:scale-105"
         />
       </button>
